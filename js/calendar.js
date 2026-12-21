@@ -86,7 +86,12 @@
       output.className = "step-out";
       output.textContent = `Выход: ${e.output}`;
       article.append(code, title, meta, note, output);
-      list.appendChild(article);
+      list.appendChild(article);      article.addEventListener("click", () => {
+        if (typeof window.openMatchModal === "function") {
+          window.openMatchModal(e.id);
+        }
+      });
+
     });
   }
 
