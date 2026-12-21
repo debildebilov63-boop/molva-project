@@ -15,8 +15,24 @@
 
   <main class="container">
     <section id="kpi-section"></section>
-    <section id="calendar-section"></section>
+
+    <section id="calendar-section">
+      <h2>Форматы сезона</h2>
+      <div id="format-grid"></div>
+
+      <h2>Календарь событий (<span id="calendar-count">0</span>)</h2>
+      <div class="calendar-filters">
+        <select id="filter-format"></select>
+        <select id="filter-track"></select>
+        <select id="filter-level"></select>
+        <button id="calendar-reset" type="button">Сбросить</button>
+      </div>
+      <div id="calendar-list"></div>
+      <p id="calendar-empty" hidden>Событий по выбранным фильтрам не найдено.</p>
+    </section>
+
     <section id="route-section"></section>
+
     <section id="passport-section"></section>
   </main>
 
