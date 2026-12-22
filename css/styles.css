@@ -1,1 +1,340 @@
+@import url('https://googleapis.com');
 
+:root {
+  --bg-main: #0D0F0E;
+  --bg-card: #161A18;
+  --bg-hover: #1E2421;
+  --text-main: #FFFFFF;
+  --text-muted: #9BA39E;
+  --accent-green: #4ADE80;
+  --accent-glow: rgba(74, 222, 128, 0.15);
+  --border-color: #262C29;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Manrope', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 600;
+}
+
+/* Шапка */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header h1 {
+  color: var(--accent-green);
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+/* Основной контейнер */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+  display: grid;
+  gap: 28px;
+}
+
+section {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+section:empty {
+  display: none;
+}
+
+section h2 {
+  font-size: 18px;
+  margin-bottom: 18px;
+  color: var(--text-main);
+}
+
+#format-grid + h2 {
+  margin-top: 32px;
+}
+
+/* Сетки для KPI, форматов и календаря */
+.kpi-grid,
+#format-grid,
+#calendar-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Карточки */
+.kpi-card,
+.format-card,
+.event {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s, transform 0.2s, background-color 0.2s;
+}
+
+.kpi-card span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.kpi-card strong {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 32px;
+  color: var(--accent-green);
+}
+
+.event {
+  cursor: pointer;
+}
+
+.event:hover {
+  border-color: var(--accent-green);
+  background-color: var(--bg-hover);
+  transform: translateY(-2px);
+}
+
+.code {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--accent-glow);
+  color: var(--accent-green);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+
+.format-card h3,
+.event h3 {
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+.meta {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.step-out {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+  color: var(--accent-green);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Фильтры календаря */
+.calendar-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+select,
+button {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+select:hover,
+select:focus {
+  border-color: var(--accent-green);
+  outline: none;
+}
+
+#calendar-reset {
+  background-color: var(--accent-green);
+  color: #0D0F0E;
+  font-weight: 700;
+  border: none;
+}
+
+#calendar-reset:hover {
+  opacity: 0.9;
+}
+
+#calendar-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 20px;
+}
+
+/* Паспорт участника */
+.passport-card {
+  display: grid;
+  gap: 20px;
+}
+
+.passport-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.passport-info p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.passport-info strong {
+  color: var(--text-main);
+}
+
+.passport-achievements h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.achievements-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.achievements-list li {
+  background-color: var(--accent-glow);
+  color: var(--accent-green);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Модальное окно события */
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.match-content {
+  background-color: var(--bg-card);
+  border: 1px solid var(--accent-green);
+  border-radius: 16px;
+  padding: 28px;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.close-modal {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--text-muted);
+  padding: 4px 8px;
+}
+
+.close-modal:hover {
+  color: var(--accent-green);
+}
+
+.match-title {
+  font-size: 18px;
+  color: var(--accent-green);
+  margin-bottom: 16px;
+  padding-right: 28px;
+}
+
+.match-details {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.match-details strong {
+  color: var(--text-muted);
+}
+
+.match-description {
+  background-color: var(--bg-main);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  margin-top: 4px;
+}
+
+/* Адаптив под телефоны */
+@media (max-width: 600px) {
+  .header {
+    padding: 16px 20px;
+  }
+
+  .container {
+    padding: 16px 12px 40px;
+  }
+
+  section {
+    padding: 18px;
+  }
+
+  .calendar-filters {
+    flex-direction: column;
+  }
+
+  select,
+  #calendar-reset {
+    width: 100%;
+  }
+}
