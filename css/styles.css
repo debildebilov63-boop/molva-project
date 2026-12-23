@@ -17,6 +17,10 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--bg-main);
   color: var(--text-main);
@@ -43,10 +47,44 @@ h1, h2, h3 {
   z-index: 10;
 }
 
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .header h1 {
   color: var(--accent-green);
   font-size: 22px;
   letter-spacing: 2px;
+}
+
+.badge-season {
+  background-color: var(--accent-glow);
+  color: var(--accent-green);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.main-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.main-nav a:hover {
+  color: var(--accent-green);
 }
 
 /* Основной контейнер */
@@ -73,6 +111,17 @@ section h2 {
   font-size: 18px;
   margin-bottom: 18px;
   color: var(--text-main);
+}
+
+/* Приветственный баннер */
+.hero-banner {
+  border-color: rgba(74, 222, 128, 0.35);
+  background: linear-gradient(135deg, var(--bg-card) 0%, #111c16 100%);
+}
+
+.hero-banner h2 {
+  font-size: 24px;
+  margin: 8px 0;
 }
 
 #format-grid + h2 {
@@ -316,6 +365,14 @@ select:focus {
 }
 
 /* Адаптив под телефоны */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
 @media (max-width: 600px) {
   .header {
     padding: 16px 20px;
@@ -338,3 +395,4 @@ select:focus {
     width: 100%;
   }
 }
+
