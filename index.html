@@ -3,17 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Молва — Сезон</title>
+  <title>Молва — Акселератор разработчиков игр</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
   <header class="header">
-    <h1>МОЛВА</h1>
-    <nav id="main-nav"></nav>
+    <div class="header-brand">
+      <h1>МОЛВА</h1>
+      <span class="badge-season">СЕЗОН 2026</span>
+    </div>
+    <nav id="main-nav" class="main-nav">
+      <a href="#kpi-section">Показатели</a>
+      <a href="#calendar-section">Календарь</a>
+      <a href="#route-section">Маршрут</a>
+      <a href="#references-section">Референсы</a>
+      <a href="#passport-section">Паспорт</a>
+    </nav>
   </header>
 
   <main class="container">
+    <!-- Приветственный баннер в шапке контента -->
+    <section class="hero-banner">
+      <p class="code">ОБРАЗОВАТЕЛЬНЫЙ АКСЕЛЕРАТОР</p>
+      <h2>Платформа развития для разработчиков игр</h2>
+      <p class="meta">От первой лекции и гейм-джема до собственного прототипа и питча перед индустрией.</p>
+    </section>
+
     <section id="kpi-section"></section>
 
     <section id="calendar-section">
@@ -32,6 +48,32 @@
     </section>
 
     <section id="route-section"></section>
+
+    <!-- Новый блок: Референсы -->
+    <section id="references-section">
+      <h2>Референсы и база знаний</h2>
+      <p class="meta">Ориентиры по оформлению прототипов, диздоков и питчей для участников сезона.</p>
+      <div class="kpi-grid" style="margin-top: 16px;">
+        <article class="format-card">
+          <span class="code">REF / 01</span>
+          <h3>One-Page GDD (Диздок)</h3>
+          <p class="meta">Структура одностраничного концепт-документа: кор-луп, референсы, сеттинг и целевая аудитория.</p>
+          <p class="step-out">Ориентир для: Лекции и Разборы</p>
+        </article>
+        <article class="format-card">
+          <span class="code">REF / 02</span>
+          <h3>Вертикальный срез (Vertical Slice)</h3>
+          <p class="meta">Пример играбельного билда на 5–10 минут, демонстрирующего главную механику без лишнего контента.</p>
+          <p class="step-out">Ориентир для: Гейм-джемы и Инкубатор</p>
+        </article>
+        <article class="format-card">
+          <span class="code">REF / 03</span>
+          <h3>Питч-дек на 3 минуты</h3>
+          <p class="meta">Шаблон презентации из 7 слайдов: хук, геймплейное видео, команда, план разработки и запрос.</p>
+          <p class="step-out">Ориентир для: Митапы и Фестивали</p>
+        </article>
+      </div>
+    </section>
 
     <section id="passport-section"></section>
   </main>
